@@ -321,6 +321,14 @@ body.lt #compSvg .s1,body.lt #compSvg .s2,body.lt #compSvg .s3{stop-color:#0b667
 /* date: two sizes larger */
 #session2{font-size:44px}
 body.hc #session2,body.lt #session2{font-size:48px}
+
+/* header order (RTL): competition logo right, Centre logo centre, session badge left */
+#top .corner.cr{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+#hseal,body.hc #hseal,body.lt #hseal{position:static!important;margin-left:0!important;margin-top:14px!important;flex:none}
+/* flat colour on all header marks (no gradient) */
+.mask.still,#hseal{background:var(--gold)!important}
+body.hc .mask.still,body.hc #hseal{background:#ffe49a!important}
+body.lt .mask.still,body.lt #hseal{background:#7a5a12!important}
 </style>
 </head>
 <body class="">
@@ -339,15 +347,17 @@ body.hc #session2,body.lt #session2{font-size:48px}
   <canvas id="dust" width="1080" height="1890"></canvas>
 
   <div id="top">
-  <div class="corner cr">
-    <i id="emblem" class="mask still enter" style="animation:enter 1.6s .1s cubic-bezier(.2,.7,.2,1) forwards"></i>
-    <i id="org" class="mask still enter" style="animation:enter 1.6s .35s cubic-bezier(.2,.7,.2,1) forwards"></i>
-  </div>
-  <i id="hseal" class="mask still enter" style="animation:enter 1.6s .2s cubic-bezier(.2,.7,.2,1) forwards"></i>
   <div class="corner cl">
     <i id="logo" class="mask still enter" style="animation:enter 1.6s .1s cubic-bezier(.2,.7,.2,1) forwards"></i>
     <div id="compname" class="enter" style="animation:enter 1.6s .35s cubic-bezier(.2,.7,.2,1) forwards"><i id="cnm" class="mask still"></i></div>
   </div>
+
+  <div class="corner cr">
+    <i id="emblem" class="mask still enter" style="animation:enter 1.6s .1s cubic-bezier(.2,.7,.2,1) forwards"></i>
+    <i id="org" class="mask still enter" style="animation:enter 1.6s .35s cubic-bezier(.2,.7,.2,1) forwards"></i>
+  </div>
+
+  <i id="hseal" class="mask still enter" style="animation:enter 1.6s .2s cubic-bezier(.2,.7,.2,1) forwards"></i>
   </div>
   <div id="content">
     <div class="divider enter" style="animation-delay:.6s"><svg viewBox="-310 -17 620 34" id="div1"></svg></div>
