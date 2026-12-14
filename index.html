@@ -256,6 +256,15 @@ body.hc #logo,body.lt #logo{width:209px;height:170px}
 body.hc #cnm,body.lt #cnm{width:309px;height:72px}
 #cnm{width:261px;height:60px}
 body.hc #cnm,body.lt #cnm{width:278px;height:64px}
+
+/* letter-by-letter glint on the competition name (right to left, 10s cycle, before the title shine) */
+#glintL{filter:drop-shadow(0 0 5px rgba(255,238,190,.85)) drop-shadow(0 0 14px rgba(236,211,147,.45))}
+#compSvg .gl{fill:#fff4d2;opacity:0;animation:glint 10s linear infinite}
+body.hc #compSvg .gl{fill:#ffffff}
+body.lt #compSvg .gl{fill:#c9a24f}
+body.lt #glintL{filter:none}
+@keyframes glint{0%{opacity:0}4%{opacity:.95}13%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#compSvg .gl{animation:none}}
 </style>
 </head>
 <body class="">
@@ -770,7 +779,7 @@ l28 -50 -20 -81 c-12 -45 -24 -84 -29 -87 -13 -11 -72 -90 -72 -98 0 -7 -56
 -36 91 -36 131 -3 37 32 55 65 64 122 7 48 -18 63 -30 17 -17 -66 -123 -59
 -160 11 -21 39 -10 89 47 210 16 34 29 64 29 68 0 16 -31 4 -42 -16z"/>
 </g>
-</g></g></defs><use href="#cpp" fill="url(#cg)"/><use href="#cpp" fill="url(#csh)"/></svg>
+</g></g></defs><use href="#cpp" fill="url(#cg)"/><g id="glintL"></g></svg>
     <div id="session" class="enter" style="animation-delay:1.05s"><span class="dot"></span><svg id="sessSvg" viewBox="0 0 2186 367" fill="currentColor" aria-label="الدورة الرابعة والثلاثون"><g transform="translate(1609,0)"><g transform="translate(0.000000,312.000000) scale(0.100000,-0.100000)"
 stroke="none">
 <path d="M3741 2994 c-12 -15 -21 -33 -21 -41 0 -12 -95 -113 -107 -113 -2 0
@@ -1227,6 +1236,19 @@ setMotion(mk,false);
 addEventListener("keydown",e=>{const k=e.key.replace(/[١٢٣٤٥٦]/,m=>"١٢٣٤٥٦".indexOf(m)+1+"");if(motions[k])setMotion(k,true);});
 
 addEventListener("dblclick",fs);
+})();
+</script>
+<script>
+(function(){
+  var src=document.querySelector('#cpp > g'),L=document.getElementById('glintL');
+  if(!src||!L)return;
+  var cl=src.cloneNode(true);L.appendChild(cl);
+  var orig=src.querySelectorAll('path'),cp=cl.querySelectorAll('path');
+  var xs=[],mn=1e9,mx=-1e9;
+  orig.forEach(function(p){var b=p.getBBox();var c=b.x+b.width/2;xs.push(c);mn=Math.min(mn,b.x);mx=Math.max(mx,b.x+b.width);});
+  var START=0.8,SPAN=4.2;
+  cp.forEach(function(p,i){p.removeAttribute('id');p.setAttribute('class','gl');
+    var f=(mx-xs[i])/(mx-mn);p.style.animationDelay=(START+f*SPAN).toFixed(2)+'s';});
 })();
 </script>
 </body>
