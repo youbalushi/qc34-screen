@@ -259,11 +259,11 @@ body.hc #cnm,body.lt #cnm{width:278px;height:64px}
 
 /* letter-by-letter glint on the competition name (right to left, 10s cycle, before the title shine) */
 #glintL{filter:drop-shadow(0 0 5px rgba(255,238,190,.85)) drop-shadow(0 0 14px rgba(236,211,147,.45))}
-#compSvg .gl{fill:#fff4d2;opacity:0;animation:glint 10s linear infinite}
+#compSvg .gl{fill:#fff4d2;opacity:0;animation:glint 20s linear infinite}
 body.hc #compSvg .gl{fill:#ffffff}
 body.lt #compSvg .gl{fill:#c9a24f}
 body.lt #glintL{filter:none}
-@keyframes glint{0%{opacity:0}4%{opacity:.95}13%{opacity:0}100%{opacity:0}}
+@keyframes glint{0%{opacity:0}2%{opacity:.95}6.5%{opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){#compSvg .gl{animation:none}}
 </style>
 </head>
